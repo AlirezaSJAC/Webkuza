@@ -1,0 +1,172 @@
+{
+    "id": "boss",
+    "ai": {
+        "attackRange": 72,
+        "retreatDistance": 85,
+        "closeRange": 48,
+        "approachChoices": [
+            {"action": "light-combo", "weight": 55},
+            {"action": "heavy", "weight": 30},
+            {"action": "super", "weight": 15}
+        ],
+        "lightCombo": ["boss-light", "boss-light-2"],
+        "heavyMove": "boss-heavy",
+        "superMove": "boss-super",
+        "closeChoices": [
+            {"action": "block", "weight": 15},
+            {"action": "heavy", "weight": 20},
+            {"action": "light-combo", "weight": 25},
+            {"action": "super", "weight": 10},
+            {"action": "dodge-left", "weight": 5},
+            {"action": "dodge-right", "weight": 5},
+            {"action": "backward", "weight": 5},
+            {"action": "nothing", "weight": 15}
+        ],
+        "blockDuration": 0.65,
+        "backwardDuration": 0.65,
+        "nothingDuration": 0.35
+    },
+    "image": {"width": 128, "height": 128},
+    "speed": 105,
+    "health": 150,
+    "hurtbox": {"x": -16, "y": -32, "width": 32, "height": 64},
+    "drawOffsets": {"normal": {"x": 0, "y": 0}, "attack": {"x": 0, "y": 0}},
+    "animations": {
+        "idle": {
+            "frameDuration": 0,
+            "pathPattern": "./assets/images/boss/{direction}/idle/{frame}.png",
+            "framesByDirection": {"south": [0], "south-west": [0], "west": [0], "north-west": [0], "north": [0]}
+        },
+        "walk": {
+            "frameDuration": 0.12,
+            "pathPattern": "./assets/images/boss/{direction}/walk/{frame}.png",
+            "framesByDirection": {
+                "south": [0, 1, 2, 3],
+                "south-west": [0, 1, 2, 3],
+                "west": [0, 1, 2, 3],
+                "north-west": [0, 1, 2, 3],
+                "north": [0, 1, 2, 3]
+            }
+        },
+        "block": {
+            "frameDuration": 0,
+            "pathPattern": "./assets/images/boss/{direction}/block/{frame}.png",
+            "framesByDirection": {"south": [0], "south-west": [0], "west": [0], "north-west": [0], "north": [0]}
+        }
+    },
+    "moves": {
+        "boss-light": {
+            "input": "",
+            "type": "light",
+            "animation": {
+                "frameDuration": 0.1,
+                "pathPattern": "./assets/images/boss/{direction}/light/{frame}.png",
+                "framesByDirection": {
+                    "south": [0, 1, 2, 3, 4, 5],
+                    "south-west": [0, 1, 2, 3, 4, 5],
+                    "west": [0, 1, 2, 3, 4, 5],
+                    "north-west": [0, 1, 2, 3, 4, 5],
+                    "north": [0, 1, 2, 3, 4, 5]
+                }
+            },
+            "hitboxes": [
+                {
+                    "startFrame": 2,
+                    "endFrame": 3,
+                    "distance": 40,
+                    "width": 38,
+                    "height": 30,
+                    "damage": 16,
+                    "knockback": 18,
+                    "breakBlock": false
+                }
+            ],
+            "followups": []
+        },
+        "boss-light-2": {
+            "input": "",
+            "type": "light",
+            "animation": {
+                "frameDuration": 0.1,
+                "pathPattern": "./assets/images/boss/{direction}/light2/{frame}.png",
+                "framesByDirection": {
+                    "south": [0, 1, 2, 3, 4, 5, 6],
+                    "south-west": [0, 1, 2, 3, 4, 5, 6],
+                    "west": [0, 1, 2, 3, 4, 5, 6],
+                    "north-west": [0, 1, 2, 3, 4, 5, 6],
+                    "north": [0, 1, 2, 3, 4, 5, 6]
+                }
+            },
+            "hitboxes": [
+                {
+                    "startFrame": 4,
+                    "endFrame": 5,
+                    "distance": 42,
+                    "width": 40,
+                    "height": 32,
+                    "damage": 20,
+                    "knockback": 24,
+                    "breakBlock": false
+                }
+            ],
+            "followups": []
+        },
+        "boss-heavy": {
+            "input": "",
+            "type": "heavy",
+            "animation": {
+                "frameDuration": 0.1,
+                "pathPattern": "./assets/images/boss/{direction}/heavy/{frame}.png",
+                "framesByDirection": {
+                    "south": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                    "south-west": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                    "west": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                    "north-west": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                    "north": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                }
+            },
+            "hitboxes": [
+                {
+                    "startFrame": 3,
+                    "endFrame": 4,
+                    "distance": 56,
+                    "width": 48,
+                    "height": 38,
+                    "damage": 36,
+                    "knockback": 65,
+                    "breakBlock": true
+                }
+            ],
+            "followups": []
+        },
+        "boss-super": {
+            "input": "",
+            "type": "heavy",
+            "animation": {
+                "frameDuration": 0.12,
+                "pathPattern": "./assets/images/boss/{direction}/super/{frame}.png",
+                "framesByDirection": {
+                    "south": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+                    "south-west": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+                    "west": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+                    "north-west": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+                    "north": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+                }
+            },
+            "hitboxes": [
+                {
+                    "startFrame": 8,
+                    "endFrame": 9,
+                    "distance": 70,
+                    "width": 64,
+                    "height": 48,
+                    "damage": 60,
+                    "knockback": 100,
+                    "breakBlock": true
+                }
+            ],
+            "followups": []
+        }
+    },
+    "combat": {"hurtDuration": 0.18, "guardBreakDuration": 1.2, "dodgeDistance": 56, "dodgeDuration": 0.18}
+}
